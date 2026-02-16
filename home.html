@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> RamadanVibes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+     <link rel="icon" href="images/7275504_3587971.jpg"sizes="64x64" >
+   
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center py-4 relative justify-between">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <img src="images/7275504_3587971.jpg" alt="RamadanVibes Logo" class="w-20 h-20">
+                    <h1 class="text-2xl  " style="color: var(--primary-dark);"> RamadanVibes</h1>
+                </div>
+                
+                <nav class="hidden lg:flex items-center space-x-8 space-x-reverse 
+            absolute left-1/2 -translate-x-1/2 ">
+                    <a href="#home" class="text-gray-700 hover:text-purple-600 transition font-medium">الرئيسية</a>
+                    <a href="#prayer-times" class="text-gray-700 hover:text-purple-600 transition font-medium">مواقيت الصلاة</a>
+                    <a href="#verse-hadith" class="text-gray-700 hover:text-purple-600 transition font-medium">آية وحديث</a>
+                    <a href="#dua" class="text-gray-700 hover:text-purple-600 transition font-medium">أدعية</a>
+                    <a href="#recipes" class="text-gray-700 hover:text-purple-600 transition font-medium">وصفات رمضانية</a>
+                    <a href="#challenge" class="text-gray-700 hover:text-purple-600 transition font-medium">تحديات خير</a>
+                    
+                </nav>
+                
+                <button id="mobile-menu-btn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-4">
+                <a href="#home" class="block text-gray-700 hover:text-purple-600 transition py-2 font-medium">الرئيسية</a>
+                <a href="#prayer-times" class="block text-gray-700 hover:text-purple-600 transition py-2 font-medium">مواقيت الصلاة</a>
+                <a href="#verse-hadith" class="block text-gray-700 hover:text-purple-600 transition py-2 font-medium">آية وحديث</a>
+                <a href="#dua" class="block text-gray-700 hover:text-purple-600 transition py-2 font-medium">أدعية</a>
+                <a href="#recipes" class="block text-gray-700 hover:text-purple-600 transition py-2 font-medium">وصفات رمضانية</a>
+                <a href="#challenge" class="block text-gray-700 hover:text-purple-600 transition py-2 font-medium">تحديات خير</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="animated-bg text-white py-20 min-h-screen flex items-center relative">
+        <div class="floating-lanterns">
+            <div class="lantern" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="lantern" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="lantern" style="left: 50%; animation-delay: 4s;"></div>
+            <div class="lantern" style="left: 70%; animation-delay: 6s;"></div>
+            <div class="lantern" style="left: 90%; animation-delay: 8s;"></div>
+        </div>
+        <div class="stars"></div>
+         <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="mb-8">
+                    <div class="inline-block lantern">
+                         <i class="fas fa-lightbulb text-6xl" style="color: var(--primary-gold);"></i>  
+                    </div>
+                </div>  
+                
+                <h2 class="text-4xl md:text-5xl lg:text-6xl   mb-6 leading-relaxed">
+                      رمضان كريم، جعل الله أيامكم نورًا وطمأنينة
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    مرحباً بك في RamadanVibes - تجربة رمضانية مميزة
+                </p>
+                
+                <!-- Countdown Timer -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 md:p-8 max-w-2xl mx-auto mb-8">
+                    <h3 class="text-2xl md:text-3xl font-semibold mb-6" id="countdown-title">⏳ الوقت المتبقي للإفطار</h3>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="text-center">
+                            <div id="hours" class="countdown-number">00</div>
+                            <div class="text-sm opacity-75 mt-2">ساعة</div>
+                        </div>
+                        <div class="text-center">
+                            <div id="minutes" class="countdown-number">00</div>
+                            <div class="text-sm opacity-75 mt-2">دقيقة</div>
+                        </div>
+                        <div class="text-center">
+                            <div id="seconds" class="countdown-number">00</div>
+                            <div class="text-sm opacity-75 mt-2">ثانية</div>
+                        </div>
+                        <div class="text-center">
+                            <div id="period" class="text-lg font-semibold">الإفطار</div>
+                            <div class="text-sm opacity-75 mt-2">الحالة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="bg-transparent border-2 border-white text-green-ramadan px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition transform hover:scale-105 hover:text-[var(--primary-dark)]">
+                        <i class="fas fa-calendar-alt ml-2"></i>التقويم الرمضاني
+                    </button>
+                    <button class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-green-ramadan transition transform hover:scale-105 hover:text-[var(--primary-dark)]">
+                        <i class="fas fa-book-open ml-2"></i>القرآن الكريم
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prayer Times Section -->
+    <section id="prayer-times" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12" style="color: var(--navy-dark);">مواقيت الصلاة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="prayer-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl card-hover" data-prayer="fajr">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-800">الفجر</h3>
+                            <p class="text-sm text-blue-600">🌅 صلاة الفجر</p>
+                        </div>
+                        <div class="text-2xl font-bold text-blue-800" id="fajr-time">5:30 ص</div>
+                    </div>
+                </div>
+                
+                <div class="prayer-card bg-gradient-to-br from-yellow-50 to-orange-50 p-6 rounded-xl card-hover" data-prayer="dhuhr">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-orange-800">الظهر</h3>
+                            <p class="text-sm text-orange-600">☀️ صلاة الظهر</p>
+                        </div>
+                        <div class="text-2xl font-bold text-orange-800" id="dhuhr-time">12:45 م</div>
+                    </div>
+                </div>
+                
+                <div class="prayer-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl card-hover" data-prayer="asr">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-green-800">العصر</h3>
+                            <p class="text-sm text-green-600">🌤️ صلاة العصر</p>
+                        </div>
+                        <div class="text-2xl font-bold text-green-800" id="asr-time">4:15 م</div>
+                    </div>
+                </div>
+                
+                <div class="prayer-card bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl card-hover active" data-prayer="maghrib">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-purple-800">المغرب</h3>
+                            <p class="text-sm text-purple-600">⭐ صلاة المغرب</p>
+                        </div>
+                        <div class="text-2xl font-bold text-purple-800" id="maghrib-time">7:30 م</div>
+                    </div>
+                </div>
+                
+                <div class="prayer-card bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl card-hover" data-prayer="isha">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-indigo-800">العشاء</h3>
+                            <p class="text-sm text-indigo-600">🌙 صلاة العشاء</p>
+                        </div>
+                        <div class="text-2xl font-bold text-indigo-800" id="isha-time">8:45 م</div>
+                    </div>
+                </div>
+                
+                <div class="prayer-card bg-gradient-to-br from-teal-50 to-cyan-50 p-6 rounded-xl card-hover" data-prayer="sehri">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="text-xl font-semibold text-teal-800">السحور</h3>
+                            <p class="text-sm text-teal-600">🌅 وقت السحور</p>
+                        </div>
+                        <div class="text-2xl font-bold text-teal-800" id="sehri-time">5:00 ص</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Verse and Hadith Section -->
+    <section id="verse-hadith" class="py-16" style="background-color: var(--white-broken);">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12" style="color: var(--navy-dark);">آية وحديث اليوم 💛</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Verse Card -->
+                <div class="verse-card bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-book-quran text-4xl" style="color: var(--gold);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--green-ramadan);">آية القرآن الكريم</h3>
+                    <p class="amiri-font text-2xl leading-relaxed text-right mb-4" style="color: var(--navy-dark);">
+                        "شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ"
+                    </p>
+                    <p class="text-center text-lg font-medium" style="color: var(--green-ramadan);">
+                        سورة البقرة - الآية 185
+                    </p>
+                </div>
+                
+                <!-- Hadith Card -->
+                <div class="verse-card bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-mosque text-4xl" style="color: var(--gold);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--green-ramadan);">الحديث النبوي</h3>
+                    <p class="amiri-font text-2xl leading-relaxed text-right mb-4" style="color: var(--navy-dark);">
+                        "إِذَا دَخَلَ رَمَضَانُ فُتِّحَتْ أَبْوَابُ الْجَنَّةِ وَغُلِّقَتْ أَبْوَابُ جَهَنَّمَ وَسُلْسِلَتِ الشَّيَاطِينُ"
+                    </p>
+                    <p class="text-center text-lg font-medium" style="color: var(--green-ramadan);">
+                        رواه البخاري ومسلم
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button id="refresh-verse-hadith" class="bg-green-ramadan text-[var(--primary-dark)] px-6 py-3 rounded-lg hover:bg-opacity-90 transition transform hover:scale-105">
+                    <i class="fas fa-sync-alt ml-2"></i>تحديث
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Dua Section -->
+    <section id="dua" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-[var(--primary-dark)]">دعاء اليوم</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="dua-card text-white p-8 md:p-12 rounded-2xl shadow-2xl">
+                    <div class="text-center mb-8">
+                        <i class="fas fa-hands-praying text-5xl" style="color: var(--gold);"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl md:text-3xl font-bold mb-8 text-center">دعاء الإفطار</h3>
+                    
+                    <div class="text-center space-y-6">
+                        <p class="amiri-font text-3xl md:text-4xl leading-relaxed" dir="rtl">
+                            اَللّٰهُمَّ اِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ اَفْطَرْتُ
+                        </p>
+                        
+                        <p class="text-xl opacity-90">
+                            اللهم إني صمت لك وبك آمنت وعليك توكلت وعلى رزقك أفطرت
+                        </p>
+                        
+                        <div class="flex flex-wrap justify-center gap-4 pt-6">
+                            <button id="copy-dua" class="bg-white text-purple-600 px-6 py-3 rounded-lg hover:bg-gray-100 transition transform hover:scale-105 flex items-center">
+                                <i class="fas fa-copy ml-2"></i>نسخ الدعاء
+                            </button>
+                            <button id="save-dua" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg hover:bg-white hover:text-purple-600 transition transform hover:scale-105 flex items-center">
+                                <i class="fas fa-heart ml-2"></i>حفظ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ramadan Recipes Section -->
+    <section id="recipes" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12" style="color: var(--primary-dark);">🍽️ وصفات رمضانية</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 p-6 rounded-xl shadow-lg card-hover">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-drumstick-bite text-4xl text-orange-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--accent-pink);">كبسة الدجاج</h3>
+                    <p class="text-gray-600 text-sm mb-4">وجبة مثالية للإفطار،غنيةفيتامين B6، الحديد، الزنك، بروتين عالي.</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-orange-600 font-medium">⏱️ 60 دقيقة</span>
+                        <span class="text-green-600 font-medium">🔥 500 سعر</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-yellow-50 to-amber-50 p-6 rounded-xl shadow-lg card-hover">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-bread-slice text-4xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--primary-gold);">سمبوسك السحور</h3>
+                    <p class="text-gray-600 text-sm mb-4">مقرمش ولذيذ، يمنحك الطاقة لصوم يوم كامل</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-orange-600 font-medium">⏱️ 45 دقيقة</span>
+                        <span class="text-green-600 font-medium">🔥 200 سعر</span>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl shadow-lg card-hover">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-leaf text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--accent-blue);">سلطة الفواكه</h3>
+                    <p class="text-gray-600 text-sm mb-4">منعشة وخفيفة، مثالية بعد الإفطار</p>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-orange-600 font-medium">⏱️ 15 دقيقة</span>
+                        <span class="text-green-600 font-medium">🔥 80 سعر</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ramadan Challenge Section -->
+    <section id="challenge" class="py-16" style="background-color: var(--text-light);">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12" style="color: var(--primary-dark);">🏆 تحديات خير</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-8 rounded-2xl shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-center">تحدي 30 يوم خير</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
+                            <h4 class="font-bold mb-3">📖 تحدي القرآن</h4>
+                            <p class="text-sm mb-2">ختم القرآن الكريم في رمضان</p>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-white h-2 rounded-full" style="width: 33%"></div>
+                            </div>
+                            <p class="text-xs mt-1">10/30 جزء مكتمل</p>
+                        </div>
+                        
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
+                            <h4 class="font-bold mb-3">💰 تحدي الصدقة</h4>
+                            <p class="text-sm mb-2">التبرع يومياً للمحتاجين</p>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-white h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                            <p class="text-xs mt-1">18/30 يوم مكتمل</p>
+                        </div>
+                        
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
+                            <h4 class="font-bold mb-3">🙏 تحدي الدعاء</h4>
+                            <p class="text-sm mb-2">الدعاء للمسلمين يومياً</p>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-white h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                            <p class="text-xs mt-1">24/30 يوم مكتمل</p>
+                        </div>
+                        
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
+                            <h4 class="font-bold mb-3">🏃 تحدي الرياضة</h4>
+                            <p class="text-sm mb-2">ممارسة الرياضة بعد الإفطار</p>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-white h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                            <p class="text-xs mt-1">12/30 يوم مكتمل</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-6">
+                        <button class="bg-white text-purple-600 px-6 py-3 rounded-lg hover:bg-gray-100 transition font-bold">
+                            انضم للتحدي
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ramadan Reminder Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-8 rounded-2xl shadow-lg border-r-4" style="border-color: var(--primary-gold);">
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <div class="floating">
+                            <i class="fas fa-star text-3xl" style="color: var(--primary-gold);"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2" style="color: var(--primary-dark);">تذكير رمضاني</h3>
+                            <p class="text-lg" style="color: var(--accent-purple);">
+                                لا تنسَ قيام الليل ولو بركعتين، فهما خير من الدنيا وما فيها
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+
+    <!-- Footer -->
+    <footer class="py-8 text-white" style="background-color: var(--primary-dark);">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="flex justify-center space-x-6 space-x-reverse mb-6">
+                    <a href="https://github.com/Aya-sehwil" class="hover:text-yellow-400 transition transform hover:scale-110 text-3xl">
+                      <i class="fab fa-github"></i>
+                     
+                    </a>
+                    <a href="https://www.linkedin.com/in/aya-sehwel-10848b35a/" class="hover:text-yellow-400 transition transform hover:scale-110 text-3xl">
+                       <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://www.behance.net/ayasehwel" class="hover:text-yellow-400 transition transform hover:scale-110 text-3xl">
+                      <i class="fab fa-behance"></i>
+                    </a>
+                    <a href="https://www.facebook.com/aya.sehwil.3?locale=ar_AR" class="hover:text-yellow-400 transition transform hover:scale-110 text-3xl">
+                     <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+                
+                <p class="text-xl mb-2 font-semibold">
+                    رمضان فرصة… لا تضيّعها 🌙
+                </p>
+                <p class="text-sm opacity-75">
+                    © 2026 RamadanVibes   - صنع بكل ❤️ للمسلمين
+                </p>
+                <p class="text-sm opacity-60 mt-2">
+                   صمم بواسطة AYA SEHWEEL
+                </p>
+            </div>
+        </div>
+    </footer>
+    <div id="fananees-helper-container">
+    <div id="fananees-bubble" class="fananees-bubble">
+        <span class="tip-title">✨ نصيحة فنانيس:</span>
+        <p id="fananees-text">أهلاً بك في RamadanVibes! لا تنسَ ذكر الله اليوم.</p>
+        <button onclick="closeFananees()" style="font-size: 11px; color: #999; text-decoration: underline;">إغلاق</button>
+    </div>
+
+    <div class="fananees-avatar" onclick="toggleFananees()">
+        <img src="images/فنانيس 1 (1).png" alt="Fananees">
+    </div>
+</div>
+<div id="tasbih-fixed-container">
+    <div id="tasbih-card" class="tasbih-card">
+        <span id="dhikr-text" style="color: white; font-family: 'Amiri';">سبحان الله</span>
+        <div id="counter" class="tasbih-counter">0</div>
+        <button class="tasbih-btn" onclick="incrementCounter()">📿</button>
+        <button onclick="resetTasbih()" style="background:none; border:none; color:#aaa; cursor:pointer; font-size:12px; display:block; margin:auto;">تصفير</button>
+    </div>
+
+    <button id="tasbih-trigger" onclick="toggleTasbih()">
+        <span style="font-size: 20px;">📿</span>
+    </button>
+
+    <script src="js/start.js"></script>
+</body>
+</html>

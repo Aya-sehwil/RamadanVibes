@@ -1,0 +1,430 @@
+      :root {
+            --primary-dark: #1a1a2e;
+            --primary-gold: #f39c12;
+            --accent-purple: #8e44ad;
+            --accent-pink: #e74c3c;
+            --accent-blue: #3498db;
+            --text-light: #ecf0f1;
+            --bg-gradient-1: #2c3e50;
+            --bg-gradient-2: #34495e;
+        }
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .amiri-font {
+            font-family: 'Amiri', serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        /* Splash Screen Styles */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #f39c12, #e67e22, #d35400, #e74c3c);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .splash-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Lanterns */
+        .lantern {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            top: 20%;
+        }
+        
+        .left-lantern {
+            left: 10%;
+        }
+        
+        .right-lantern {
+            right: 10%;
+        }
+        
+        .lantern-body {
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            box-shadow: 0 0 30px rgba(243, 156, 18, 0.8);
+            animation: swing 3s ease-in-out infinite;
+        }
+        
+        .lantern-light {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(243, 156, 18, 0.9), transparent);
+            border-radius: 50%;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.2); }
+        }
+        
+        /* Moon and Stars */
+        .moon {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #f1c40f, #f39c12);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(241, 196, 15, 0.8);
+        }
+        
+        .moon-crater {
+            position: absolute;
+            top: 20%;
+            left: 30%;
+            width: 15px;
+            height: 15px;
+            background: rgba(230, 126, 34, 0.3);
+            border-radius: 50%;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 5%;
+            width: 100%;
+            height: 100px;
+        }
+        
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #f1c40f;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        
+        .star-1 { top: 20px; left: 20%; animation-delay: 0s; }
+        .star-2 { top: 40px; left: 40%; animation-delay: 0.5s; }
+        .star-3 { top: 15px; left: 60%; animation-delay: 1s; }
+        .star-4 { top: 35px; left: 80%; animation-delay: 1.5s; }
+        .star-5 { top: 50px; left: 30%; animation-delay: 2s; }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* Mosque Background */
+        .mosque-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+        }
+        
+        .mosque-dome {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .mosque-minaret {
+            position: absolute;
+            bottom: 50px;
+            width: 20px;
+            height: 100px;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .mosque-minaret:first-of-type {
+            left: 35%;
+        }
+        
+        .mosque-minaret:last-of-type {
+            right: 35%;
+        }
+        
+        /* Content Frame */
+        .content-frame {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 3px solid #f39c12;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+        
+        .frame-decoration {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid #e67e22;
+            border-radius: 25px;
+            z-index: -1;
+        }
+        
+        .splash-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .splash-subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .splash-description {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .splash-button {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(243, 156, 18, 0.4);
+        }
+        
+        .splash-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(243, 156, 18, 0.6);
+        }
+        
+        /* Qatayef Animation */
+        .qatayef-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .qatayef {
+            position: absolute;
+            width: 80px;
+            height: 70px;
+            animation: floatQatayef 8s ease-in-out infinite;
+        }
+        
+        .qatayef-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B4513, #A0522D, #D2691E);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+            transform: rotate(45deg);
+            border: 3px solid #CD853F;
+        }
+        
+        .qatayef-filling {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid #8B4513;
+        }
+        
+        .qatayef-filling.cream {
+            background: radial-gradient(circle at 30% 30%, #FFF8DC, #F5DEB3, #FFE4B5);
+            box-shadow: inset 0 2px 8px rgba(255, 248, 220, 0.8);
+        }
+        
+        .qatayef-filling.cheese {
+            background: radial-gradient(circle at 30% 30%, #FFF8DC, #F5F5DC, #FAEBD7);
+            box-shadow: inset 0 2px 8px rgba(245, 245, 220, 0.8);
+        }
+        
+        .qatayef-pistachio {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #93C572, #7CB342, #689F38);
+            border-radius: 50%;
+            top: 25%;
+            left: 65%;
+            box-shadow: 0 2px 4px rgba(147, 197, 114, 0.6);
+            border: 1px solid #558B2F;
+        }
+        
+        .qatayef-wisps {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .wisp {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: wispFloat 3s ease-in-out infinite;
+        }
+        
+        .wisp-1 { top: 10px; left: 20%; animation-delay: 0s; }
+        .wisp-2 { top: 15px; left: 70%; animation-delay: 0.5s; }
+        .wisp-3 { top: 25px; left: 40%; animation-delay: 1s; }
+        .wisp-4 { top: 35px; left: 60%; animation-delay: 1.5s; }
+        
+        @keyframes wispFloat {
+            0%, 100% { 
+                opacity: 0; 
+                transform: translateY(0) scale(0.5);
+            }
+            50% { 
+                opacity: 1; 
+                transform: translateY(-10px) scale(1);
+            }
+        }
+        
+        /* Qatayef Positions and Animations */
+        .qatayef-1 {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+        
+        .qatayef-2 {
+            top: 30%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+        
+        .qatayef-3 {
+            top: 60%;
+            left: 25%;
+            animation-delay: 2s;
+        }
+        
+        .qatayef-4 {
+            top: 40%;
+            right: 15%;
+            animation-delay: 3s;
+        }
+        
+        .qatayef-5 {
+            top: 70%;
+            left: 60%;
+            animation-delay: 4s;
+        }
+        
+        .qatayef-6 {
+            top: 25%;
+            right: 40%;
+            animation-delay: 5s;
+        }
+        
+        @keyframes floatQatayef {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            25% {
+                transform: translateY(-30px) rotate(90deg) scale(1.1);
+            }
+            50% {
+                transform: translateY(-50px) rotate(180deg) scale(1);
+            }
+            75% {
+                transform: translateY(-30px) rotate(270deg) scale(0.9);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-frame {
+                padding: 30px 20px;
+                max-width: 90%;
+            }
+            
+            .splash-title {
+                font-size: 2rem;
+            }
+            
+            .splash-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .lantern {
+                width: 50px;
+                height: 70px;
+            }
+            
+            .moon {
+                width: 60px;
+                height: 60px;
+            }
+        }
